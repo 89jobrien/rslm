@@ -54,35 +54,35 @@ fresh Rhai scope reads context through ctx_* functions
 
 The core Rhai environment registers:
 
-| Function | Purpose |
-| --- | --- |
-| `ctx_len()` | Return context length in bytes |
-| `ctx_slice(start, end)` | Read a byte range, adjusted to UTF-8 boundaries |
-| `ctx_grep(pattern)` | Return context lines matching a Rust regular expression |
-| `print_cell(message)` | Add text to the current cell output |
-| `rlm_call(query, context)` | Run a child RLM against a focused sub-context |
-| `final_answer(answer)` | Finish the loop and return an answer |
+| Function                   | Purpose                                                 |
+| -------------------------- | ------------------------------------------------------- |
+| `ctx_len()`                | Return context length in bytes                          |
+| `ctx_slice(start, end)`    | Read a byte range, adjusted to UTF-8 boundaries         |
+| `ctx_grep(pattern)`        | Return context lines matching a Rust regular expression |
+| `print_cell(message)`      | Add text to the current cell output                     |
+| `rlm_call(query, context)` | Run a child RLM against a focused sub-context           |
+| `final_answer(answer)`     | Finish the loop and return an answer                    |
 
 With the store enabled, scripts also receive these chunk-level retrieval functions:
 
-| Rhai signature | Purpose |
-| --- | --- |
-| `doc_id() -> String` | Return the configured document ID |
-| `ctx_chunks(doc_id: String) -> int` | Return the document's chunk count |
-| `ctx_chunk(doc_id: String, index: int) -> String` | Return one chunk or an empty string |
-| `ctx_search(doc_id: String, query: String, k: int) -> String` | Run BM25 keyword search |
-| `ctx_hybrid(doc_id: String, query: String, k: int) -> String` | Run hybrid or BM25 search |
+| Rhai signature                                                | Purpose                             |
+| ------------------------------------------------------------- | ----------------------------------- |
+| `doc_id() -> String`                                          | Return the configured document ID   |
+| `ctx_chunks(doc_id: String) -> int`                           | Return the document's chunk count   |
+| `ctx_chunk(doc_id: String, index: int) -> String`             | Return one chunk or an empty string |
+| `ctx_search(doc_id: String, query: String, k: int) -> String` | Run BM25 keyword search             |
+| `ctx_hybrid(doc_id: String, query: String, k: int) -> String` | Run hybrid or BM25 search           |
 
 ## Workspace Layout
 
-| Package | Responsibility |
-| --- | --- |
-| `rslm-core` | Recursive loop, Rhai environment, protocol types, and optional store integration |
-| `rslm-providers` | Provider trait plus OpenAI and Anthropic adapters |
-| `rslm-cli` | `query`, `interactive`, `ingest`, and Nushell completion entry points |
-| `rslm-store` | SQLite chunks, chunking, BM25, embeddings, HNSW, and RRF hybrid search |
-| `rslm-harness` | Scripted provider and deterministic RLM conformance harness |
-| `rslm-bench` | Criterion performance benches and deterministic accuracy evaluation |
+| Package          | Responsibility                                                                   |
+| ---------------- | -------------------------------------------------------------------------------- |
+| `rslm-core`      | Recursive loop, Rhai environment, protocol types, and optional store integration |
+| `rslm-providers` | Provider trait plus OpenAI and Anthropic adapters                                |
+| `rslm`           | `query`, `interactive`, `ingest`, and Nushell completion entry points            |
+| `rslm-store`     | SQLite chunks, chunking, BM25, embeddings, HNSW, and RRF hybrid search           |
+| `rslm-harness`   | Scripted provider and deterministic RLM conformance harness                      |
+| `rslm-bench`     | Criterion performance benches and deterministic accuracy evaluation              |
 
 ## Build And Install
 
@@ -92,13 +92,13 @@ The workspace uses Rust 2021.
 git clone https://github.com/89jobrien/rslm.git
 cd rslm
 cargo build --workspace
-cargo install --path crates/rslm-cli
+cargo install --path crates/rslm
 ```
 
 Run from the checkout without installing:
 
 ```sh
-cargo run -p rslm-cli -- --help
+cargo run -p rslm -- --help
 ```
 
 ## Provider Configuration
@@ -113,14 +113,14 @@ export ANTHROPIC_API_KEY=<key>
 
 Provider and model selection can come from flags or environment variables:
 
-| Setting | Default |
-| --- | --- |
-| `--provider` / `RSLM_PROVIDER` | `openai` |
-| `--model` / `RSLM_MODEL` | `gpt-4o` for OpenAI; `claude-sonnet-4-6` for Anthropic |
-| `--max-depth` | `5` |
-| `--max-iterations` | `20` |
-| `--embed-model` | `text-embedding-3-small` |
-| `RUST_LOG` | Standard `tracing-subscriber` filter; unset by default |
+| Setting                        | Default                                                |
+| ------------------------------ | ------------------------------------------------------ |
+| `--provider` / `RSLM_PROVIDER` | `openai`                                               |
+| `--model` / `RSLM_MODEL`       | `gpt-4o` for OpenAI; `claude-sonnet-4-6` for Anthropic |
+| `--max-depth`                  | `5`                                                    |
+| `--max-iterations`             | `20`                                                   |
+| `--embed-model`                | `text-embedding-3-small`                               |
+| `RUST_LOG`                     | Standard `tracing-subscriber` filter; unset by default |
 
 Command-line flags take precedence over environment variables. `--verbose` writes generated Rhai
 scripts, cell outputs, recursion depth, and final answers to stdout.
@@ -130,7 +130,7 @@ scripts, cell outputs, recursion depth, and final answers to stdout.
 Query a context file:
 
 ```sh
-cargo run -p rslm-cli -- query \
+cargo run -p rslm -- query \
   "How does the server limit concurrent connections?" \
   --context-file docs/demo/context.txt \
   --verbose
@@ -139,7 +139,7 @@ cargo run -p rslm-cli -- query \
 Use an inline context or another provider:
 
 ```sh
-cargo run -p rslm-cli -- \
+cargo run -p rslm -- \
   --provider anthropic \
   query "What color is the object?" \
   --context "The object is blue."
@@ -151,13 +151,13 @@ Global options may appear before or after a subcommand. A query requires either 
 Interactive mode prompts once for a query and then for a context file or pasted context:
 
 ```sh
-cargo run -p rslm-cli -- interactive
+cargo run -p rslm -- interactive
 ```
 
 Generate Nushell completions:
 
 ```sh
-cargo run -p rslm-cli -- completions > rslm-completions.nu
+cargo run -p rslm -- completions > rslm-completions.nu
 ```
 
 ## Chunk Store And Retrieval
@@ -165,7 +165,7 @@ cargo run -p rslm-cli -- completions > rslm-completions.nu
 Ingest a document into SQLite using paragraph, fixed-window, or line chunking:
 
 ```sh
-cargo run -p rslm-cli -- \
+cargo run -p rslm -- \
   --store context.db \
   ingest --context-file docs/demo/context.txt \
   --strategy paragraph \
@@ -175,7 +175,7 @@ cargo run -p rslm-cli -- \
 Then query with store functions enabled:
 
 ```sh
-cargo run -p rslm-cli -- \
+cargo run -p rslm -- \
   --store context.db \
   --doc-id mini-redis \
   query "How are expired keys removed?" \
@@ -234,11 +234,11 @@ Implement `rslm_providers::LlmProvider` to supply another model backend. The det
 
 ## Cargo Features
 
-| Package | Feature | Effect |
-| --- | --- | --- |
-| `rslm-core` | `store` | Adds `ChunkStore` integration and store-backed Rhai functions |
-| `rslm-providers` | `live-tests` | Enables tests that call real provider APIs |
-| `rslm-store` | `live-tests` | Enables the real OpenAI embedding test |
+| Package          | Feature      | Effect                                                        |
+| ---------------- | ------------ | ------------------------------------------------------------- |
+| `rslm-core`      | `store`      | Adds `ChunkStore` integration and store-backed Rhai functions |
+| `rslm-providers` | `live-tests` | Enables tests that call real provider APIs                    |
+| `rslm-store`     | `live-tests` | Enables the real OpenAI embedding test                        |
 
 The CLI enables `rslm-core/store` automatically.
 

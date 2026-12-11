@@ -1793,23 +1793,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "rslm-bench"
-version = "0.1.0"
-dependencies = [
- "criterion",
- "rhai",
- "rslm-core",
- "rslm-harness",
- "rslm-providers",
- "rslm-store",
- "serde",
- "serde_json",
- "tempfile",
- "tokio",
-]
-
-[[package]]
-name = "rslm-cli"
+name = "rslm"
 version = "0.1.0"
 dependencies = [
  "anyhow",
@@ -1824,6 +1808,22 @@ dependencies = [
  "tokio",
  "tracing",
  "tracing-subscriber",
+]
+
+[[package]]
+name = "rslm-bench"
+version = "0.1.0"
+dependencies = [
+ "criterion",
+ "rhai",
+ "rslm-core",
+ "rslm-harness",
+ "rslm-providers",
+ "rslm-store",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "tokio",
 ]
 
 [[package]]

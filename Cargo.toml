@@ -3,7 +3,7 @@ resolver = "2"
 members = [
     "crates/rslm-core",
     "crates/rslm-providers",
-    "crates/rslm-cli",
+    "crates/rslm",
     "crates/rslm-harness",
     "crates/rslm-store",
     "crates/rslm-bench",
@@ -16,10 +16,10 @@ license = "MIT OR Apache-2.0"
 authors = ["Joseph O'Brien"]
 
 [workspace.dependencies]
-rslm-core = { path = "crates/rslm-core" }
-rslm-providers = { path = "crates/rslm-providers" }
-rslm-store = { path = "crates/rslm-store" }
-rslm-harness = { path = "crates/rslm-harness" }
+rslm-core = { path = "crates/rslm-core", version = "0.1.0" }
+rslm-providers = { path = "crates/rslm-providers", version = "0.1.0" }
+rslm-store = { path = "crates/rslm-store", version = "0.1.0" }
+rslm-harness = { path = "crates/rslm-harness", version = "0.1.0" }
 
 rhai = "1"
 async-openai = "0.26"

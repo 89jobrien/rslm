@@ -4,13 +4,14 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 authors.workspace = true
+description = "RLM loop and Rhai environment for recursive language model inference"
 
 [features]
 store = ["dep:rslm-store"]
 
 [dependencies]
 rslm-providers.workspace = true
-rslm-store = { path = "../rslm-store", optional = true }
+rslm-store = { path = "../rslm-store", version = "0.1.0", optional = true }
 rhai = { version = "1", features = ["sync"] }
 tokio.workspace = true
 async-trait.workspace = true

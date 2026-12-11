@@ -26,6 +26,6 @@ Rust implementation of Recursive Language Model (RLM) inference. See `docs/super
 ## Architecture
 
 - 3-crate workspace: `rslm-core` (RLM loop + Rhai env), `rslm-providers` (trait + impls),
-  `rslm-cli` (binary)
+  `rslm` (binary)
 - Context never sent to LLM directly — model writes Rhai scripts, engine executes them
 - Each script runs in a fresh `Scope::new()` — no state persists between cells (by design)

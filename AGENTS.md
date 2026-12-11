@@ -56,7 +56,7 @@ rslm/
 ├── crates/
 │   ├── rslm-core/      # RLM loop + Rhai environment
 │   ├── rslm-providers/ # Provider trait + OpenAI/Anthropic impls
-│   ├── rslm-cli/       # Binary entrypoint
+│   ├── rslm/       # Binary entrypoint
 │   ├── rslm-harness/   # Test harness + provider testing
 │   ├── rslm-store/     # Session/cell storage (SQLite backend)
 │   └── rslm-bench/     # Criterion benchmarks
@@ -112,7 +112,7 @@ export ANTHROPIC_API_KEY=sk-ant-...  # For anthropic provider
 - **Core logic**: `rslm-core/src/lib.rs` (RLM loop)
 - **Rhai engine**: `rslm-core/src/engine.rs` (Scope, script execution)
 - **Providers**: `rslm-providers/src/provider.rs` (trait), submodules per impl
-- **CLI**: `rslm-cli/src/main.rs` (clap, file/interactive modes)
+- **CLI**: `rslm/src/main.rs` (clap, file/interactive modes)
 - **Tests**: Inline in implementation files using `#[cfg(test)] mod tests`
 
 ### Key Dependencies
