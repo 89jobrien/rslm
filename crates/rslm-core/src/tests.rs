@@ -253,9 +253,6 @@ final_answer(found)
     async fn rlm_max_iterations_exceeded() {
         // Provider never calls final_answer — just emits a no-op script each time.
         // Use max_iterations=3 so the test is fast.
-        let scripts: Vec<&str> = vec!["ctx_len()"; 3];
-        let provider = Arc::new(MockProvider::new(scripts));
-        // Override fallback to also avoid final_answer
         struct NeverFinalProvider;
         #[async_trait]
         impl LlmProvider for NeverFinalProvider {
@@ -285,6 +282,7 @@ final_answer(found)
     async fn rlm_child_depth_increments() {
         // Script calls rlm_call; the child should get depth=1 and succeed.
         // We verify the child answer bubbles back as the parent's final answer.
+        #[allow(dead_code)]
         struct DepthAwareProvider;
         #[async_trait]
         impl LlmProvider for DepthAwareProvider {
@@ -297,6 +295,7 @@ final_answer(found)
             }
         }
         // Parent script invokes rlm_call, then returns the child result as its own answer.
+        #[allow(dead_code)]
         struct ParentProvider;
         #[async_trait]
         impl LlmProvider for ParentProvider {
