@@ -1,0 +1,34 @@
+rust:
+  - changed-files:
+      - any-glob-to-any-file: ["crates/**"]
+rslm-bench:
+  - changed-files:
+      - any-glob-to-any-file: ["crates/rslm-bench/**"]
+rslm-core:
+  - changed-files:
+      - any-glob-to-any-file: ["crates/rslm-core/**"]
+rslm-harness:
+  - changed-files:
+      - any-glob-to-any-file: ["crates/rslm-harness/**"]
+rslm-providers:
+  - changed-files:
+      - any-glob-to-any-file: ["crates/rslm-providers/**"]
+rslm-store:
+  - changed-files:
+      - any-glob-to-any-file: ["crates/rslm-store/**"]
+rslm:
+  - changed-files:
+      - any-glob-to-any-file: ["crates/rslm/**"]
+ci:
+  - changed-files:
+      - any-glob-to-any-file: [".github/workflows/**", ".github/actions/**"]
+docs:
+  - changed-files:
+      - any-glob-to-any-file: ["**/*.md"]
+deps:
+  - changed-files:
+      - any-glob-to-any-file:
+          ["Cargo.toml", "Cargo.lock", "crates/*/Cargo.toml"]
+tests:
+  - changed-files:
+      - any-glob-to-any-file: ["tests/**", "crates/*/tests/**"]
